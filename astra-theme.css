@@ -347,3 +347,106 @@ li { margin-bottom: 10px; font-size: 1.02rem; }
     .script-table th:nth-child(2), .script-table td:nth-child(2) { display: none; }
     .site-map { padding: 24px 16px 0; margin-top: 40px; }
 }
+
+
+/* Linux CLI Terminal Preview Banner for Tool Pages */
+.cli-preview-window {
+  background: #0b0f17;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(16, 185, 129, 0.15);
+  overflow: hidden;
+  margin: 22px auto 28px;
+  max-width: 900px;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  text-align: left;
+}
+.cli-preview-bar {
+  background: #111827;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1f2937;
+}
+.cli-dots {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.cli-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.cli-dot.red { background: #ef4444; }
+.cli-dot.yellow { background: #f59e0b; }
+.cli-dot.green { background: #10b981; }
+.cli-title {
+  color: #9ca3af;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.cli-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.cli-preview-body {
+  padding: 16px 20px;
+  color: #e5e7eb;
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+.cli-prompt { color: #10b981; font-weight: bold; }
+.cli-cmd { color: #f9fafb; font-weight: 600; }
+.cli-out { color: #9ca3af; }
+.cli-ok { color: #34d399; }
+
+
+/* Mini Linux CLI Terminal Thumbnail for index.html tool cards */
+.cli-card-thumb {
+  background: #0b0f17;
+  height: 130px;
+  border-bottom: 2px solid #10b981;
+  display: flex;
+  flex-direction: column;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  text-align: left;
+  overflow: hidden;
+}
+.cli-card-bar {
+  background: #111827;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1f2937;
+}
+.cli-card-bar .cli-dots { gap: 5px; }
+.cli-card-bar .cli-dot { width: 8px; height: 8px; }
+.cli-card-title {
+  color: #9ca3af;
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cli-card-body {
+  padding: 8px 11px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #9ca3af;
+  overflow: hidden;
+  white-space: pre;
+}
+.cli-card-body .cli-prompt { color: #10b981; }
+.cli-card-body .cli-cmd { color: #f9fafb; font-weight: 600; }
+.cli-card-body .cli-ok { color: #34d399; }

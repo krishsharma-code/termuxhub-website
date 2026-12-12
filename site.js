@@ -262,3 +262,118 @@
     markActive();
   });
 })();
+
+
+/* ------------------------------------------------ Linux CLI Preview Banner */
+(function () {
+  var cliSamples = {
+    "nmap": {
+      cmd: "nmap -sV -T4 scanme.nmap.org",
+      out: "Starting Nmap 7.95 ( https://nmap.org )\nPORT     STATE SERVICE VERSION\n22/tcp   open  ssh     OpenSSH 6.6.1p1\n80/tcp   open  http    Apache httpd 2.4.7\nNmap done: 1 IP address (1 host up) scanned in 4.12 seconds"
+    },
+    "subfinder": {
+      cmd: "subfinder -d example.com -silent",
+      out: "api.example.com\ndev.example.com\nmail.example.com\nstaging.example.com\n[INF] Found 4 subdomains in 1.8s"
+    },
+    "wafw00f": {
+      cmd: "wafw00f https://example.com",
+      out: "[*] Checking https://example.com\n[+] The site https://example.com is behind Cloudflare (Cloudflare Inc.) WAF."
+    },
+    "john": {
+      cmd: "john --wordlist=rockyou.txt hashes.txt",
+      out: "Loaded 1 password hash (Raw-MD5 [MD5 128/128])\nSession completed — 1 password cracked!"
+    },
+    "python": {
+      cmd: "python3 --version && pip list",
+      out: "Python 3.12.2\nPackage    Version\n---------- -------\nrequests   2.31.0\nrich       13.7.1"
+    },
+    "apache": {
+      cmd: "apachectl start && curl -I http://localhost:8080",
+      out: "HTTP/1.1 200 OK\nServer: Apache/2.4.58 (Unix)\nContent-Type: text/html; charset=UTF-8"
+    }
+  };
+
+  function injectCliPreview() {
+    var path = window.location.pathname.split("/").pop().replace(".html", "").toLowerCase();
+    if (!path || path === "index" || path === "privacy") return;
+    if (document.querySelector(".cli-preview-window")) return;
+
+    var main = document.querySelector("main") || document.body;
+    var hero = main.querySelector(".hero") || main.querySelector("h1");
+    if (!hero) return;
+
+    var sample = cliSamples[path] || {
+      cmd: path + " --help",
+      out: "[+] " + path.toUpperCase() + " initialized on Termux / Linux\n[+] Ready — run `" + path + " --help` for usage options"
+    };
+
+    var box = document.createElement("div");
+    box.className = "cli-preview-window";
+    box.innerHTML =
+      '<div class="cli-preview-bar">' +
+        '<div class="cli-dots"><span class="cli-dot red"></span><span class="cli-dot yellow"></span><span class="cli-dot green"></span></div>' +
+        '<span class="cli-title">termux@android: ~/' + path + '</span>' +
+        '<span class="cli-badge">LINUX CLI</span>' +
+      '</div>' +
+      '<div class="cli-preview-body">' +
+        '<span class="cli-prompt">$ </span><span class="cli-cmd">' + sample.cmd + '</span>\n' +
+        '<span class="cli-out">' + sample.out + '</span>' +
+      '</div>';
+
+    if (hero.nextSibling) {
+      hero.parentNode.insertBefore(box, hero.nextSibling);
+    } else {
+      hero.parentNode.appendChild(box);
+    }
+  }
+
+  if (document.readyState !== "loading") { injectCliPreview(); }
+  else { document.addEventListener("DOMContentLoaded", injectCliPreview); }
+})();
+
+
+/* ---------------------------------------- Upgrade index.html tool-card boxes */
+(function () {
+  var cardCmds = {
+    "kali-toolkit": ["kali-toolkit --list", "[+] 145 Bash & Python scripts ready\n[+] Modules: recon, enum, hardening"],
+    "kali-linux-foundations": ["df -h && uname -a", "Linux kali 6.6.15-arm64 #1 SMP\n/dev/sda1  30G  12G  18G  40% /"],
+    "kali-network-recon": ["nmap -sn 192.168.1.0/24", "Nmap scan report for 192.168.1.1\nHost is up (0.0021s latency)."],
+    "nmap": ["nmap -sV -T4 scanme.nmap.org", "22/tcp open ssh OpenSSH 6.6.1p1\n80/tcp open http Apache httpd 2.4"],
+    "subfinder": ["subfinder -d example.com -silent", "api.example.com\ndev.example.com  [4 found]"],
+    "wafw00f": ["wafw00f https://example.com", "[+] Behind Cloudflare WAF\n[*] Detection confidence: 100%"],
+    "john": ["john --wordlist=rockyou.txt hash", "Loaded 1 password hash (Raw-MD5)\n[+] Session completed — cracked!"],
+    "python": ["python3 main.py --serve", "Python 3.12.2 | pip 24.0\n[+] Server running on :8000"],
+    "apache": ["apachectl start", "AH00558: Apache/2.4.58 (Unix)\n[+] HTTP 200 OK on :8080"],
+    "cloudflare": ["cloudflared tunnel --url :8080", "INF Registered tunnel connection\n[+] https://trycloudflare.com"],
+    "ubuntu-gui": ["vncserver -geometry 1280x720", "New 'X' desktop is localhost:1\n[+] XFCE4 GUI session started"]
+  };
+
+  function upgradeIndexCards() {
+    var cards = document.querySelectorAll(".tool-card");
+    if (!cards.length) return;
+    Array.prototype.forEach.call(cards, function (card) {
+      var headerBox = card.firstElementChild;
+      if (!headerBox || headerBox.classList.contains("cli-card-thumb")) return;
+      var link = card.querySelector("a.btn-view");
+      var slug = link ? link.getAttribute("href").replace(".html", "").toLowerCase() : "tool";
+      var titleEl = card.querySelector("h2");
+      var title = titleEl ? titleEl.textContent.trim() : slug;
+      var info = cardCmds[slug] || [slug + " --run", "[+] " + title + " active\n[+] Termux / Linux CLI ready"];
+
+      headerBox.removeAttribute("style");
+      headerBox.className = "cli-card-thumb";
+      headerBox.innerHTML =
+        '<div class="cli-card-bar">' +
+          '<div class="cli-dots"><span class="cli-dot red"></span><span class="cli-dot yellow"></span><span class="cli-dot green"></span></div>' +
+          '<span class="cli-card-title">~/' + slug + '</span>' +
+        '</div>' +
+        '<div class="cli-card-body">' +
+          '<span class="cli-prompt">$ </span><span class="cli-cmd">' + info[0] + '</span>\n' +
+          '<span class="cli-ok">' + info[1] + '</span>' +
+        '</div>';
+    });
+  }
+
+  if (document.readyState !== "loading") { upgradeIndexCards(); }
+  else { document.addEventListener("DOMContentLoaded", upgradeIndexCards); }
+})();
